@@ -9,7 +9,12 @@
  *   ADMIN_PASSWORD  enables /admin (HTTP Basic auth, any username). Admin is off when unset.
  *   BRAND_NAME      organization name shown in the header (optional)
  *   CONTACT_EMAIL   contact shown to respondents (optional)
+ *   OPEN_BROWSER    set to 0 to stop the browser opening on start
+ *
+ * Settings can also go in a .env file next to this one, or on the command line:
+ *   npm start -- --port 9000 --admin-password secret
  */
+const preflight = require('./lib/preflight'); // must load first: Node version check
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -281,24 +286,54 @@ function createApp(options) {
 
 module.exports = { createApp, QUESTIONNAIRE };
 
+function openBrowser(url) {
+  const { spawn } = require('node:child_process');
+  const cmd = process.platform === 'win32' ? ['cmd', ['/c', 'start', '""', url]]
+    : process.platform === 'darwin' ? ['open', [url]] : ['xdg-open', [url]];
+  try {
+    const child = spawn(cmd[0], cmd[1], { stdio: 'ignore', detached: true });
+    child.on('error', () => {});
+    child.unref();
+  } catch (e) { /* no browser available: the address is printed anyway */ }
+}
+
 if (require.main === module) {
-  const port = Number(process.env.PORT) || 8417;
+  const usedEnvFile = preflight.init(__dirname);
+  const fixedPort = !!process.env.PORT;
+  let port = Number(process.env.PORT) || 8417;
   // Local runs listen on this computer only; set HOST=0.0.0.0 to accept connections from other machines.
   const host = process.env.HOST || '127.0.0.1';
   const server = createApp();
+  let tries = 0;
   server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE' && !fixedPort && tries < 20) {
+      tries++;
+      port++;
+      return server.listen(port, host);
+    }
     if (err.code === 'EADDRINUSE') {
-      console.error('Port ' + port + ' is already in use by another program. Start the questionnaire on a free port, for example:');
-      console.error('  PORT=' + (port + 1) + ' npm start');
+      console.error('Port ' + port + ' is already in use by another program. Choose a free one, for example:');
+      console.error('  npm start -- --port ' + (port + 1));
+    } else if (err.code === 'EACCES') {
+      console.error('Not allowed to use port ' + port + '. Choose a port above 1024, for example: npm start -- --port 8417');
     } else {
       console.error(err);
     }
     process.exit(1);
   });
-  server.listen(port, host, () => {
+  server.on('listening', () => {
     const base = 'http://' + (host === '0.0.0.0' || host === '127.0.0.1' ? 'localhost' : host) + ':' + port;
-    console.log('Questionnaire running at ' + base);
-    console.log(process.env.ADMIN_PASSWORD ? 'Admin dashboard: ' + base + '/admin'
-      : 'Admin dashboard is disabled. Set ADMIN_PASSWORD to enable it.');
+    console.log('');
+    console.log('  AI Governance & Security Readiness Questionnaire is running.');
+    console.log('');
+    console.log('  Questionnaire:   ' + base + '/');
+    console.log('  Admin dashboard: ' + (process.env.ADMIN_PASSWORD ? base + '/admin'
+      : 'off (set ADMIN_PASSWORD in .env, or run: npm start -- --admin-password YOUR-PASSWORD)'));
+    if (usedEnvFile) console.log('  Settings read from .env');
+    console.log('');
+    console.log('  Leave this window open while people use the form. Press Ctrl+C to stop.');
+    console.log('');
+    if (process.env.OPEN_BROWSER !== '0' && host !== '0.0.0.0' && process.env.NODE_ENV !== 'production') openBrowser(base + '/');
   });
+  server.listen(port, host);
 }

@@ -15,28 +15,57 @@ SQLite database, not a spreadsheet.
 The question text comes from the two source files (the Excel workbook and the HTML questionnaire, whose
 questions are identical) and lives in [`data/questionnaire.json`](data/questionnaire.json).
 
-## Run it
+## Run it on your computer
 
-Needs Node.js 22.13 or later. There are no npm dependencies: the server uses `node:http` and the built-in `node:sqlite`.
+1. **Install Node.js 22.13 or later** from <https://nodejs.org> (choose the LTS version). To check, run
+   `node --version` in a terminal; it must say v22.13 or higher.
+2. **Get the code.** Clone the repository and check out the `claude/cool-bardeen-za3r59` branch, or download
+   it as a ZIP from GitHub and unzip it.
+3. **Open a terminal in the project folder**, the one that contains `server.js`.
+   On Windows, open the folder in File Explorer, type `cmd` in the address bar, and press Enter.
+4. **Start it:**
 
-```bash
-ADMIN_PASSWORD='choose-a-strong-password' npm start
-```
+   ```bash
+   npm start -- --admin-password choose-a-strong-password
+   ```
 
-Then open <http://localhost:8417> for the questionnaire and <http://localhost:8417/admin> for the responses.
+   This works the same in Command Prompt, PowerShell, and macOS/Linux terminals. There is nothing to install
+   with npm.
+5. Your browser opens the questionnaire. The terminal shows the address, for example:
 
-The terminal prints the exact address. If port 8417 is taken by another program, the server stops with a message; pick another port with `PORT=9000 npm start`.
+   ```
+     Questionnaire:   http://localhost:8417/
+     Admin dashboard: http://localhost:8417/admin
+   ```
 
-| Variable         | Default                 | Purpose |
-|------------------|-------------------------|---------|
-| `PORT`           | `8417`                  | Port to listen on |
-| `HOST`           | `127.0.0.1`             | Address to listen on. `0.0.0.0` accepts connections from other machines |
-| `DB_FILE`        | `./data/responses.db`   | SQLite database file |
-| `ADMIN_PASSWORD` | *(unset: admin is off)* | Password for the `/admin` dashboard and admin API |
-| `BRAND_NAME`     | *(empty)*               | Organization name shown in the header |
-| `CONTACT_EMAIL`  | *(empty)*               | Contact address shown to respondents |
+   If port 8417 is busy, the next free port is used, so **always use the address the terminal prints.**
+   Keep the terminal window open; closing it stops the questionnaire.
 
-With Docker:
+To keep settings instead of typing them each time, copy `.env.example` to `.env` in the same folder and edit it.
+
+| Setting (`.env` or environment) | Command-line option  | Default                 | Purpose |
+|---------------------------------|----------------------|-------------------------|---------|
+| `ADMIN_PASSWORD`                | `--admin-password`   | *(unset: admin is off)* | Password for the `/admin` dashboard |
+| `PORT`                          | `--port`             | `8417`, then the next free port | Port to listen on. A port you set is used exactly or not at all |
+| `HOST`                          | `--host`             | `127.0.0.1`             | `0.0.0.0` lets other machines connect |
+| `DB_FILE`                       | `--db`               | `./data/responses.db`   | SQLite database file |
+| `BRAND_NAME`                    | `--brand`            | *(empty)*               | Organization name shown in the header |
+| `CONTACT_EMAIL`                 | `--contact`          | *(empty)*               | Contact address shown to respondents |
+| `OPEN_BROWSER=0`                | `--no-open`          | browser opens           | Don't open a browser on start |
+
+### If it doesn't start
+
+| What you see | What to do |
+|--------------|------------|
+| `This questionnaire needs Node.js 22.13 or later` | Install the current LTS from nodejs.org, then close and reopen the terminal. |
+| `'npm' is not recognized` / `command not found: npm` | Node.js isn't installed or the terminal was opened before installing it. |
+| `Missing script: "start"` or `Cannot find module` | The terminal isn't in the project folder. `cd` into the folder that contains `server.js`. |
+| `Port … is already in use` | You set a port that another program uses. Pick another: `npm start -- --port 9000`. |
+| The browser shows a different app | Use the exact address printed in the terminal, including the port number. |
+
+### Run it on a server
+
+So people on other computers can use it, run it on a server with `HOST=0.0.0.0`, or use Docker:
 
 ```bash
 docker build -t ai-readiness .
@@ -103,6 +132,7 @@ npm test
 server.js                 HTTP server and API routes
 lib/db.js                 SQLite schema and queries
 lib/validate.js           Input validation against the question set
+lib/preflight.js          Node version check and settings (.env, command line)
 data/questionnaire.json   All questions, guidance, and answer options
 public/index.html, app.js Respondent form
 public/admin.html, admin.js Admin dashboard

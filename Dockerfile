@@ -9,4 +9,4 @@ RUN mkdir -p /var/lib/questionnaire && chown node:node /var/lib/questionnaire
 USER node
 VOLUME ["/var/lib/questionnaire"]
 EXPOSE 8417
-CMD ["node", "--disable-warning=ExperimentalWarning", "server.js"]
+CMD ["node", "server.js"]
