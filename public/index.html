@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Governance &amp; Security Readiness Questionnaire</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="rules.js" defer></script>
+<script src="report.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the questions</a>
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <span class="brand-name" id="brandName"></span>
+      <span class="brand-title">AI Governance &amp; Security Readiness</span>
+    </div>
+    <div class="top-progress" id="topProgress" hidden>
+      <div class="bar" aria-hidden="true"><i id="progBar"></i></div>
+      <span class="num" id="progText" role="status" aria-live="polite"></span>
+    </div>
+    <div class="top-actions" id="topActions" hidden>
+      <span class="save-state" id="saveState" role="status" aria-live="polite"></span>
+      <button type="button" class="btn ghost" id="btnLink">Copy resume link</button>
+      <button type="button" class="btn ghost nav-toggle" id="btnNav" aria-controls="sidenav" aria-expanded="false">Sections</button>
+    </div>
+  </div>
+</header>
+
+<div class="shell" id="shell">
+  <nav class="sidenav" id="sidenav" aria-label="Questionnaire sections" hidden></nav>
+  <main id="main" tabindex="-1">
+    <noscript><p class="panel">This questionnaire needs JavaScript enabled.</p></noscript>
+    <div id="view"></div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "ai-governance-assessment",
+  "version": "1.0.0",
+  "description": "Web form for the AI Governance & Security Readiness Questionnaire, with responses stored in SQLite.",
+  "private": true,
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "license": "UNLICENSED"
+}

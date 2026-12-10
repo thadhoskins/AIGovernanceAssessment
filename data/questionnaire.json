@@ -1,0 +1,1455 @@
+{
+  "version": "2026.1",
+  "title": "AI Governance & Security Readiness Questionnaire",
+  "footprintOptions": [
+    "Not yet in use",
+    "Copilots and SaaS AI features",
+    "Retrieval-augmented generation (RAG)",
+    "Custom or fine-tuned models",
+    "AI agents with tool access",
+    "Multi-agent systems"
+  ],
+  "governance": {
+    "framework": "NIST AI RMF — Govern function",
+    "answers": [
+      {
+        "v": "yes",
+        "label": "Yes",
+        "help": "The control is fully in place and operating effectively."
+      },
+      {
+        "v": "somewhat",
+        "label": "Somewhat",
+        "help": "The control is partially in place; some gaps remain."
+      },
+      {
+        "v": "no",
+        "label": "No",
+        "help": "The control is not in place."
+      }
+    ],
+    "minExplanation": 15,
+    "categories": [
+      {
+        "id": 1,
+        "name": "Policies and processes",
+        "statement": "Policies, processes, procedures, and practices across the organization related to the mapping, measuring, and managing of AI risks are in place, transparent, and implemented effectively."
+      },
+      {
+        "id": 2,
+        "name": "Accountability",
+        "statement": "Accountability structures are in place so that the appropriate teams and individuals are empowered, responsible, and trained for mapping, measuring, and managing AI risks."
+      },
+      {
+        "id": 3,
+        "name": "Diversity and human oversight",
+        "statement": "Workforce diversity, equity, inclusion, and accessibility processes are prioritized in the mapping, measuring, and managing of AI risks throughout the lifecycle."
+      },
+      {
+        "id": 4,
+        "name": "Risk culture",
+        "statement": "Organizational teams are committed to a culture that considers and communicates AI risk."
+      },
+      {
+        "id": 5,
+        "name": "Stakeholder engagement",
+        "statement": "Processes are in place for robust engagement with relevant AI actors."
+      },
+      {
+        "id": 6,
+        "name": "Third parties and supply chain",
+        "statement": "Policies and procedures are in place to address AI risks and benefits arising from third-party software and data and other supply chain issues."
+      }
+    ],
+    "controls": [
+      {
+        "id": "1.1",
+        "category": 1,
+        "label": "Legal and regulatory requirements",
+        "statement": "Legal and regulatory requirements involving AI are understood, managed, and documented.",
+        "about": "AI systems may be subject to specific applicable legal and regulatory requirements. Some legal requirements can mandate (e.g., nondiscrimination, data privacy and security controls) documentation, disclosure, and increased AI system transparency.",
+        "actions": [
+          "Maintain awareness of the applicable legal and regulatory considerations and requirements specific to industry, sector, and business purpose, as well as the application context of the deployed AI system.",
+          "Align risk management efforts with applicable legal standards.",
+          "Maintain policies for training (and re-training) organizational staff about necessary legal or regulatory considerations that may impact AI-related design, development and deployment activities."
+        ],
+        "evidence": [
+          "To what extent has the entity defined and documented the regulatory environment, including minimum requirements in laws and regulations?",
+          "Has the system been reviewed for its compliance to applicable laws, regulations, standards, and guidance?"
+        ]
+      },
+      {
+        "id": "1.2",
+        "category": 1,
+        "label": "Trustworthy AI in policies",
+        "statement": "The characteristics of trustworthy AI are integrated into organizational policies, processes, and procedures.",
+        "about": "Policies, processes, and procedures are central components of effective AI risk management and fundamental to individual and organizational accountability. All stakeholders benefit from policies, processes, and procedures which require preventing harm by design and default.",
+        "actions": [
+          "Define key terms and concepts related to AI systems and the scope of their purposes and intended uses.",
+          "Connect AI governance to existing organizational governance and risk controls.",
+          "Align to broader data governance policies and practices, particularly the use of sensitive or otherwise risky data.",
+          "Detail standards for experimental design, data quality, and model training."
+        ],
+        "evidence": [
+          "To what extent do these policies foster public trust and confidence in the use of the AI system?",
+          "What policies has the entity developed to ensure the use of the AI system is consistent with its stated values and principles?",
+          "What policies and documentation has the entity developed to encourage the use of its AI system as intended?"
+        ]
+      },
+      {
+        "id": "1.3",
+        "category": 1,
+        "label": "Risk tolerance and effort",
+        "statement": "Processes and procedures are in place to determine the needed level of risk management activities based on the organization's risk tolerance.",
+        "about": "Risk management resources are finite in any organization. Adequate AI governance policies delineate the mapping, measurement, and prioritization of risks to allocate resources toward the most material issues for an AI system to ensure effective risk management.",
+        "actions": [
+          "Establish policies to define mechanisms for measuring or understanding an AI system’s potential impacts, e.g., via regular impact assessments at key stages in the AI lifecycle, connected to system impacts and frequency of system updates.",
+          "Establish policies to define mechanisms for measuring or understanding the likelihood of an AI system’s impacts and their magnitude at key stages in the AI lifecycle.",
+          "Establish policies that define assessment scales for measuring potential AI system impact. Scales may be qualitative, such as red-amber-green (RAG), or may entail simulations or econometric approaches.",
+          "Establish policies for assigning an overall risk measurement approach for an AI system, or its important components, e.g., via multiplication or combination of a mapped risk’s impact and likelihood (risk ≈ impact x likelihood)."
+        ],
+        "evidence": [
+          "How do system performance metrics inform risk tolerance decisions?",
+          "What policies has the entity developed to ensure the use of the AI system is consistent with organizational risk tolerance?",
+          "How do the entity’s data security and privacy assessments inform risk tolerance decisions?"
+        ]
+      },
+      {
+        "id": "1.4",
+        "category": 1,
+        "label": "Transparent risk policies",
+        "statement": "The risk management process and its outcomes are established through transparent policies, procedures, and other controls based on organizational risk priorities.",
+        "about": "Clear policies and procedures relating to documentation and transparency facilitate and enhance efforts to communicate roles and responsibilities for the Map, Measure and Manage functions across the AI lifecycle.",
+        "actions": [
+          "Document a description and characterization of training data.",
+          "Document testing and validation results, including explanatory visualizations and information.",
+          "Document plans for deployment, monitoring, and change management.",
+          "Verify documentation policies for AI systems are standardized across the organization and remain current."
+        ],
+        "evidence": [
+          "To what extent has the entity clarified the roles, responsibilities, and delegated authorities to relevant stakeholders?",
+          "What are the roles, responsibilities, and delegation of authorities of personnel involved in the design, development, deployment, assessment and monitoring of the AI system?",
+          "How will the appropriate performance metrics, such as accuracy, of the AI be monitored after the AI is deployed? How much distributional shift or model drift from baseline performance is acceptable?"
+        ]
+      },
+      {
+        "id": "1.5",
+        "category": 1,
+        "label": "Monitoring and review",
+        "statement": "Ongoing monitoring and periodic review of the risk management process and its outcomes are planned, organizational roles and responsibilities are clearly defined, including determining the frequency of periodic review.",
+        "about": "AI systems are dynamic and may perform in unexpected ways once deployed or after deployment. Continuous monitoring is a risk management process for tracking unexpected issues and performance changes, in real-time or at a specific frequency, across the AI system lifecycle.",
+        "actions": [
+          "Establish policies to allocate appropriate resources and capacity for assessing impacts of AI systems on individuals, communities and society.",
+          "Establish policies and procedures for monitoring and addressing AI system performance and trustworthiness, including bias and security problems, across the lifecycle of the system.",
+          "Establish policies for AI system incident response, or confirm that existing incident response policies apply to AI systems.",
+          "Establish policies to define organizational functions and personnel responsible for AI system monitoring and incident response activities."
+        ],
+        "evidence": [
+          "To what extent does the system/entity consistently measure progress towards stated goals and objectives?",
+          "Did your organization implement a risk management system to address risks involved in deploying the identified AI solution (e.g. personnel risk or changes to commercial objectives)?",
+          "Did your organization address usability problems and test whether user interfaces served their intended purposes?"
+        ]
+      },
+      {
+        "id": "1.6",
+        "category": 1,
+        "label": "AI system inventory",
+        "statement": "Mechanisms are in place to inventory AI systems and are resourced according to organizational risk priorities.",
+        "about": "An AI system inventory is an organized database of artifacts relating to an AI system or model. It may include system documentation, incident response plans, data dictionaries, links to implementation software or source code, names and contact information for relevant AI actors, or other information that may be helpful for model or system maintenance and incident response purposes.",
+        "actions": [
+          "Establish policies that define the creation and maintenance of AI system inventories.",
+          "Establish policies that define a specific individual or team that is responsible for maintaining the inventory.",
+          "Establish policies that define which models or systems are inventoried, with preference to inventorying all models or systems, or minimally, to high risk models or systems, or systems deployed in high-stakes settings.",
+          "Establish policies that define model or system attributes to be inventoried, e.g, documentation, links to source code, incident response plans, data dictionaries, AI actor contact information."
+        ],
+        "evidence": [
+          "Who is responsible for documenting and maintaining the AI system inventory details?",
+          "What processes exist for data generation, acquisition/collection, ingestion, staging/storage, transformations, security, maintenance, and dissemination?",
+          "Given the purpose of this AI, what is an appropriate interval for checking whether it is still accurate, unbiased, explainable, etc.? What are the checks for this model?"
+        ]
+      },
+      {
+        "id": "1.7",
+        "category": 1,
+        "label": "Safe decommissioning",
+        "statement": "Processes and procedures are in place for decommissioning and phasing out of AI systems safely and in a manner that does not increase risks or decrease the organization’s trustworthiness.",
+        "about": "Irregular or indiscriminate termination or deletion of models or AI systems may be inappropriate and increase organizational risk. For example, AI systems may be subject to regulatory requirements or implicated in future security or legal investigations.",
+        "actions": [
+          "Establish policies for decommissioning AI systems that consider user and community concerns, and reputational risks.",
+          "Account for regulatory requirements when decommissioning, such as data retention.",
+          "Preserve what may be needed for potential future legal, regulatory, security, or forensic investigations.",
+          "Plan migration to the replacement system, if appropriate."
+        ],
+        "evidence": [
+          "What processes exist for data generation, acquisition/collection, ingestion, staging/storage, transformations, security, maintenance, and dissemination?",
+          "To what extent do these policies foster public trust and confidence in the use of the AI system?",
+          "If anyone believes that the AI no longer meets this ethical framework, who will be responsible for receiving the concern and as appropriate investigating and remediating the issue? Do they have authority to modify, limit, or stop the use of the AI?"
+        ]
+      },
+      {
+        "id": "2.1",
+        "category": 2,
+        "label": "Roles and communication",
+        "statement": "Roles and responsibilities and lines of communication related to mapping, measuring, and managing AI risks are documented and are clear to individuals and teams throughout the organization.",
+        "about": "The development of a risk-aware organizational culture starts with defining responsibilities. For example, under some risk management structures, professionals carrying out test and evaluation tasks are independent from AI system developers and report through risk management functions or directly to executives.",
+        "actions": [
+          "Establish policies that define the AI risk management roles and responsibilities for positions directly and indirectly related to AI systems.",
+          "Establish policies that promote regular communication among AI actors participating in AI risk management efforts.",
+          "Establish policies that separate management of AI system development functions from AI system testing functions, to enable independent course-correction of AI systems.",
+          "Establish policies to identify, increase the transparency of, and prevent conflicts of interest in AI risk management efforts."
+        ],
+        "evidence": [
+          "To what extent has the entity clarified the roles, responsibilities, and delegated authorities to relevant stakeholders?",
+          "Who is ultimately responsible for the decisions of the AI and is this person aware of the intended uses and limitations of the analytic?",
+          "Are the responsibilities of the personnel involved in the various AI governance processes clearly defined?"
+        ]
+      },
+      {
+        "id": "2.2",
+        "category": 2,
+        "label": "AI risk training",
+        "statement": "The organization’s personnel and partners receive AI risk management training to enable them to perform their duties and responsibilities consistent with related policies, procedures, and agreements.",
+        "about": "To enhance AI risk management adoption and effectiveness, organizations are encouraged to identify and integrate appropriate training curricula into enterprise learning requirements. Through regular training, AI actors can maintain awareness of: • AI risk management goals and their role in achieving them. • Organizational policies, applicable laws and regulations, and industry best practices and norms.",
+        "actions": [
+          "Train staff on applicable laws and regulations for AI systems.",
+          "Train staff on potential negative impacts that may arise from AI systems.",
+          "Ensure that trainings are suitable across AI actor sub-groups - for AI actors carrying out technical tasks (e.g., developers, operators, etc.) as compared to AI actors in oversight roles (e.g., legal, compliance, audit, etc.).",
+          "Ensure that trainings comprehensively address technical and socio-technical aspects of AI risk management."
+        ],
+        "evidence": [
+          "Are the relevant staff dealing with AI systems properly trained to interpret AI model output and decisions as well as to detect and manage bias in data?",
+          "How does the entity determine the necessary skills and experience needed to design, develop, deploy, assess, and monitor the AI system?",
+          "How does the entity assess whether personnel have the necessary skills, training, resources, and domain knowledge to fulfill their assigned responsibilities?"
+        ]
+      },
+      {
+        "id": "2.3",
+        "category": 2,
+        "label": "Executive accountability",
+        "statement": "Executive leadership of the organization takes responsibility for decisions about risks associated with AI system development and deployment.",
+        "about": "Senior leadership and members of the C-Suite in organizations that maintain an AI portfolio, should maintain awareness of AI risks, affirm the organizational appetite for such risks, and be responsible for managing those risks. Accountability ensures that a specific team and individual is responsible for AI risk management efforts.",
+        "actions": [
+          "Declare risk tolerances for developing or using AI systems.",
+          "Support AI risk management efforts, and play an active role in such efforts.",
+          "Integrate a risk and harm prevention mindset throughout the AI lifecycle as part of organizational culture",
+          "Support competent risk management executives."
+        ],
+        "evidence": [
+          "Did your organization’s board and/or senior management sponsor, support and participate in your organization’s AI governance?",
+          "What are the roles, responsibilities, and delegation of authorities of personnel involved in the design, development, deployment, assessment and monitoring of the AI system?",
+          "Do AI solutions provide sufficient information to assist the personnel to make an informed decision and take actions accordingly?"
+        ]
+      },
+      {
+        "id": "3.1",
+        "category": 3,
+        "label": "Diverse decision-making",
+        "statement": "Decision-making related to mapping, measuring, and managing AI risks throughout the lifecycle is informed by a diverse team (e.g., diversity of demographics, disciplines, experience, expertise, and backgrounds).",
+        "about": "A diverse team that includes AI actors with diversity of experience, disciplines, and backgrounds to enhance organizational capacity and capability for anticipating risks is better equipped to carry out risk management.",
+        "actions": [
+          "Define policies and hiring practices at the outset that promote interdisciplinary roles, competencies, skills, and capacity for AI efforts.",
+          "Define policies and hiring practices that lead to demographic and domain expertise diversity; empower staff with necessary resources and support, and facilitate the contribution of staff feedback and concerns without fear of reprisal.",
+          "Establish policies that facilitate inclusivity and the integration of new insights into existing practice.",
+          "Seek external expertise to supplement organizational diversity, equity, inclusion, and accessibility where internal expertise is lacking."
+        ],
+        "evidence": [
+          "Are the relevant staff dealing with AI systems properly trained to interpret AI model output and decisions as well as to detect and manage bias in data?",
+          "To what extent are the established procedures effective in mitigating bias, inequity, and other concerns resulting from the system?"
+        ]
+      },
+      {
+        "id": "3.2",
+        "category": 3,
+        "label": "Human and AI oversight roles",
+        "statement": "Policies and procedures are in place to define and differentiate roles and responsibilities for human-AI configurations and oversight of AI systems.",
+        "about": "Identifying and managing AI risks and impacts are enhanced when a broad set of perspectives and actors across the AI lifecycle, including technical, legal, compliance, social science, and human factors expertise is engaged.",
+        "actions": [
+          "Establish policies and procedures that define and differentiate the various human roles and responsibilities when using, interacting with, or monitoring AI systems.",
+          "Establish procedures for capturing and tracking risk information related to human-AI configurations and associated outcomes.",
+          "Establish policies for the development of proficiency standards for AI actors carrying out system operation tasks and system oversight tasks.",
+          "Establish specified risk management training protocols for AI actors carrying out system operation tasks and system oversight tasks."
+        ],
+        "evidence": [
+          "What type of information is accessible on the design, operations, and limitations of the AI system to external stakeholders, including end users, consumers, regulators, and individuals impacted by use of the AI system?",
+          "To what extent has the entity documented the appropriate level of human involvement in AI-augmented decision-making?",
+          "How will the accountable human(s) address changes in accuracy and precision due to either an adversary’s attempts to disrupt the AI or unrelated changes in operational/business environment, which may impact the accuracy of the AI?"
+        ]
+      },
+      {
+        "id": "4.1",
+        "category": 4,
+        "label": "Safety-first culture",
+        "statement": "Organizational policies, and practices are in place to foster a critical thinking and safety-first mindset in the design, development, deployment, and uses of AI systems to minimize negative impacts.",
+        "about": "A risk culture and accompanying practices can help organizations effectively triage the most critical risks. Organizations in some industries implement three (or more) “lines of defense,” where separate teams are held accountable for different aspects of the system lifecycle, such as development, risk management, and auditing.",
+        "actions": [
+          "Establish policies that require inclusion of oversight functions (legal, compliance, risk management) from the outset of the system design process.",
+          "Establish policies that promote effective challenge of AI system design, implementation, and deployment decisions, via mechanisms such as the three lines of defense, model audits, or red-teaming - to minimize workplace risks such as groupthink.",
+          "Establish policies that incentivize safety-first mindset and general critical thinking and review at an organizational and procedural level.",
+          "Establish whistleblower protections for insiders who report on perceived serious problems with AI systems."
+        ],
+        "evidence": [
+          "To what extent has the entity documented the AI system’s development, testing methodology, metrics, and performance outcomes?",
+          "Are organizational information sharing practices widely followed and transparent, such that related past failed designs can be avoided?",
+          "Are training manuals and other resources for carrying out incident response documented and available?"
+        ]
+      },
+      {
+        "id": "4.2",
+        "category": 4,
+        "label": "Documenting AI impacts",
+        "statement": "Organizational teams document the risks and potential impacts of the AI technology they design, develop, deploy, evaluate and use, and communicate about the impacts more broadly.",
+        "about": "Impact assessments are one approach for driving responsible technology development practices. And, within a specific use case, these assessments can provide a high-level structure for organizations to frame risks of a given algorithm or deployment.",
+        "actions": [
+          "Establish impact assessment policies and processes for AI systems used by the organization.",
+          "Align organizational impact assessment activities with relevant regulatory or legal requirements.",
+          "Verify that impact assessment activities are appropriate to evaluate the potential negative impact of a system and how quickly a system changes, and that assessments are applied on a regular basis.",
+          "Utilize impact assessments to inform broader evaluations of AI system risk."
+        ],
+        "evidence": [
+          "How has the entity identified and mitigated potential impacts of bias in the data, including inequitable or discriminatory outcomes?",
+          "How has the entity documented the AI system’s data provenance, including sources, origins, transformations, augmentations, labels, dependencies, constraints, and metadata?",
+          "To what extent has the entity clearly defined technical specifications and requirements for the AI system?"
+        ]
+      },
+      {
+        "id": "4.3",
+        "category": 4,
+        "label": "Testing and incident sharing",
+        "statement": "Organizational practices are in place to enable AI testing, identification of incidents, and information sharing.",
+        "about": "Identifying AI system limitations, detecting and tracking negative impacts and incidents, and sharing information about these issues with appropriate AI actors will improve risk management. Issues such as concept drift, AI bias and discrimination, shortcut learning or underspecification are difficult to identify using current standard AI testing processes.",
+        "actions": [
+          "Establish policies and procedures to facilitate and equip AI system testing.",
+          "Establish organizational commitment to identifying AI system limitations and sharing of insights about limitations within appropriate AI actor groups.",
+          "Establish policies for reporting and documenting incident response.",
+          "Establish policies and processes regarding public disclosure of incidents and information sharing."
+        ],
+        "evidence": [
+          "Did your organization implement a risk management system to address risks involved in deploying the identified AI solution (e.g. personnel risk or changes to commercial objectives)?",
+          "To what extent can users or parties affected by the outputs of the AI system test the AI system and provide feedback?"
+        ]
+      },
+      {
+        "id": "5.1",
+        "category": 5,
+        "label": "External feedback",
+        "statement": "Organizational policies and practices are in place to collect, consider, prioritize, and integrate feedback from those external to the team that developed or deployed the AI system regarding the potential individual and societal impacts related to AI risks.",
+        "about": "Beyond internal and laboratory-based system testing, organizational policies and practices may consider AI system fitness-for-purpose related to the intended context of use. Participatory stakeholder engagement is one type of qualitative activity to help AI actors answer questions such as whether to pursue a project or how to design with impact in mind.",
+        "actions": [
+          "Establish recourse mechanisms for faulty AI system outputs.",
+          "Establish participatory stakeholder engagement with individuals and communities that may experience negative impacts.",
+          "Verify that stakeholder feedback is considered and addressed, including environmental concerns, and across the entire population of intended users, including historically excluded populations, people with disabilities, older people, and those with limited access to the internet and other basic technologies.",
+          "Clarify the organization’s principles as they apply to AI systems - considering those which have been proposed publicly - to inform external stakeholders of the organization’s values. Consider publishing or adopting AI principles."
+        ],
+        "evidence": [
+          "What type of information is accessible on the design, operations, and limitations of the AI system to external stakeholders, including end users, consumers, regulators, and individuals impacted by use of the AI system?",
+          "To what extent has the entity clarified the roles, responsibilities, and delegated authorities to relevant stakeholders?",
+          "How easily accessible and current is the information available to external stakeholders?"
+        ]
+      },
+      {
+        "id": "5.2",
+        "category": 5,
+        "label": "Feedback into design",
+        "statement": "Mechanisms are established to enable AI actors to regularly incorporate adjudicated feedback from relevant AI actors into system design and implementation.",
+        "about": "Organizational policies and procedures that equip AI actors with the processes, knowledge, and expertise needed to inform collaborative decisions about system deployment improve risk management. These decisions are closely tied to AI systems and organizational risk tolerance.",
+        "actions": [
+          "Explicitly acknowledge that AI systems, and the use of AI, present inherent costs and risks along with potential benefits.",
+          "Define reasonable risk tolerances for AI systems informed by laws, regulation, best practices, or industry standards.",
+          "Establish policies that ensure all relevant AI actors are provided with meaningful opportunities to provide feedback on system design and implementation.",
+          "Use econometric evaluations of impacts and impact likelihoods to assess AI system risk."
+        ],
+        "evidence": [
+          "Who is ultimately responsible for the decisions of the AI and is this person aware of the intended uses and limitations of the analytic?",
+          "Who will be responsible for maintaining, re-verifying, monitoring, and updating this AI once deployed?",
+          "Who is accountable for the ethical considerations during all stages of the AI lifecycle?"
+        ]
+      },
+      {
+        "id": "6.1",
+        "category": 6,
+        "label": "Third-party risk policies",
+        "statement": "Policies and procedures are in place that address AI risks associated with third-party entities, including risks of infringement of a third party’s intellectual property or other rights.",
+        "about": "Risk measurement and management can be complicated by how customers use or integrate third-party data or systems into AI products or services, particularly without sufficient internal governance structures and technical safeguards.",
+        "actions": [
+          "Collaboratively establish policies that address third-party AI systems and data.",
+          "Require transparency into third-party system functions, including knowledge about training data, training and inference algorithms, and assumptions and limitations.",
+          "Thoroughly test third-party AI systems before relying on them.",
+          "Require clear and complete instructions for third-party system usage."
+        ],
+        "evidence": [
+          "Did you establish mechanisms that facilitate the AI system’s auditability (e.g. traceability of the development process, the sourcing of training data and the logging of the AI system’s processes, outcomes, positive and negative impact)?",
+          "If a third party created the AI, how will you ensure a level of explainability or interpretability?",
+          "Did you ensure that the AI system can be audited by independent third parties?"
+        ]
+      },
+      {
+        "id": "6.2",
+        "category": 6,
+        "label": "Third-party contingencies",
+        "statement": "Contingency processes are in place to handle failures or incidents in third-party data or AI systems deemed to be high-risk.",
+        "about": "To mitigate the potential harms of third-party system failures, organizations may implement policies and procedures that include redundancies for covering third-party functions.",
+        "actions": [
+          "Establish policies for handling third-party system failures to include consideration of redundancy mechanisms for vital third-party AI systems.",
+          "Verify that incident response plans address third-party AI systems."
+        ],
+        "evidence": [
+          "To what extent does the plan specifically address risks associated with acquisition, procurement of packaged software from vendors, cybersecurity controls, computational infrastructure, data, data science, deployment mechanics, and system failure?",
+          "Did you establish a process for third parties (e.g. suppliers, end users, subjects, distributors/vendors or workers) to report potential vulnerabilities, risks or biases in the AI system?",
+          "If your organization obtained datasets from a third party, did your organization assess and manage the risks of using such datasets?"
+        ]
+      }
+    ]
+  },
+  "security": {
+    "tiers": [
+      {
+        "id": "F",
+        "name": "Foundation",
+        "sub": "General security baseline"
+      },
+      {
+        "id": "A",
+        "name": "AI",
+        "sub": "AI-specific controls"
+      },
+      {
+        "id": "G",
+        "name": "Agentic",
+        "sub": "Agents and autonomous AI"
+      }
+    ],
+    "answers": [
+      {
+        "v": "yes",
+        "label": "Yes",
+        "help": "In place and applied consistently."
+      },
+      {
+        "v": "partial",
+        "label": "Partially",
+        "help": "In place for some teams or systems, or still maturing."
+      },
+      {
+        "v": "no",
+        "label": "No",
+        "help": "Not in place today."
+      },
+      {
+        "v": "unsure",
+        "label": "Not sure",
+        "help": "Flags the item for follow-up with your team."
+      },
+      {
+        "v": "na",
+        "label": "N/A",
+        "help": "Not applicable to your environment."
+      }
+    ],
+    "domains": [
+      {
+        "id": "grc",
+        "kind": "Cross-cutting layer",
+        "name": "Governance, Risk & Compliance",
+        "tagline": "The policy layer that gives every domain its rules of the road.",
+        "primary": "Are the rules, owners, and evidence in place for AI across every domain?",
+        "capabilities": [
+          {
+            "id": "grc.policies",
+            "label": "Policies, Standards & Processes",
+            "description": "The written rules for AI use: what is required, how it is done, and who signs off. This covers acceptable use, data handling, model and tool approval, and the standards and processes that put them into practice.",
+            "why": "AI adoption often outruns policy. Without AI-specific rules, teams fall back on general IT policy that says nothing about prompts, models, agents, or autonomous action.",
+            "good": [
+              "AI-specific policies and standards approved by a named owner",
+              "Each policy tied to an enforcement mechanism in every domain",
+              "Policies reviewed as models, tools, and regulations change"
+            ],
+            "questions": {
+              "F": "Do you have written security policies and standards, approved by a named owner and reviewed on a regular cycle?",
+              "A": "Do those policies explicitly address AI, including acceptable use, data handling, and model and tool approval?",
+              "G": "Do your policies set rules for autonomous agent actions, such as what an agent may do unsupervised and who signs off before it is deployed?"
+            }
+          },
+          {
+            "id": "grc.opmodel",
+            "label": "Operating Model",
+            "description": "The roles, ownership, and decision rights that put policy into motion: who is accountable for AI security, who approves new AI use, and how security, data science, and the business work together.",
+            "why": "AI security spans security, AI/ML engineering, identity, data and privacy, and procurement. Without clear ownership, gaps fall between teams and nobody answers for them.",
+            "good": [
+              "A single accountable owner for AI security, with a named backup",
+              "Responsibilities defined across security, AI/ML, identity, data, risk, and procurement",
+              "A documented intake and approval path for new AI use cases"
+            ],
+            "questions": {
+              "F": "Is there a named person or role accountable for security, with clear decision rights across security, IT, data, and the business?",
+              "A": "Is there a single accountable owner for AI security, with a documented intake and approval path for new AI use cases?",
+              "G": "Is there a named, accountable owner for every deployed agent, with the authority to pause or retire it?"
+            }
+          },
+          {
+            "id": "grc.ethics",
+            "label": "Ethics & Responsible AI Governance",
+            "description": "Governance of responsible AI use: fairness, transparency, accountability, and human oversight, translated into review criteria and decisions rather than left as principles.",
+            "why": "AI systems can cause harm without any security breach, through biased, opaque, or inappropriate outcomes. Responsible use needs the same ownership and evidence as security.",
+            "good": [
+              "Responsible AI principles tied to review steps for new use cases",
+              "Defined escalation for high-impact or sensitive AI decisions",
+              "Evidence that reviews took place and who made the call"
+            ],
+            "questions": {
+              "F": "Do you have a governance process that reviews the ethical and societal impact of new technology initiatives?",
+              "A": "Are responsible AI principles, such as fairness, transparency, and accountability, tied to review steps for new AI use cases?",
+              "G": "Is there a defined escalation path and human oversight for high-impact decisions that an agent makes or recommends?"
+            }
+          },
+          {
+            "id": "grc.training",
+            "label": "Training & Awareness",
+            "description": "Role-based education that gives people the judgment to apply AI security rules in daily work, from developers and data scientists to business users and executives.",
+            "why": "AI introduces failure modes most staff have not seen, such as prompt injection and data poisoning. People are the control that applies the policy in the moment.",
+            "good": [
+              "Developers and data scientists trained on AI-specific threats and secure practices",
+              "Business users know what data may be shared with AI tools",
+              "Training refreshed as tools and threats change"
+            ],
+            "questions": {
+              "F": "Do employees receive role-based security awareness training on a recurring basis?",
+              "A": "Does training cover AI-specific risks, such as prompt injection, sensitive data leaking into AI tools, and data poisoning?",
+              "G": "Are the people who build, deploy, or supervise agents trained on agent-specific risks like tool misuse and delegation?"
+            }
+          },
+          {
+            "id": "grc.audit",
+            "label": "Audit & Compliance",
+            "description": "Evidence, testing, and reporting that prove the controls hold: AI systems in scope for internal and external audit, and compliance requirements mapped to the AI platform.",
+            "why": "AI behavior changes with data, prompts, and model versions, so a one-time attestation goes stale quickly. Auditors need evidence of what AI systems actually did.",
+            "good": [
+              "AI systems and platforms included in audit scope",
+              "Evidence collected continuously, not only at audit time",
+              "Compliance requirements mapped to AI platforms and use cases"
+            ],
+            "questions": {
+              "F": "Are your security controls tested and evidenced through regular internal or external audits?",
+              "A": "Are AI systems and platforms in audit scope, with compliance requirements mapped to them?",
+              "G": "Could you give an auditor evidence of what an agent actually did, including its decisions, tool calls, and approvals?"
+            }
+          },
+          {
+            "id": "grc.thirdparty",
+            "label": "Third-Party & Vendor Risk",
+            "description": "Assessing and managing the security and privacy risk introduced by AI vendors, model providers, and AI features embedded in third-party software.",
+            "why": "Organizations consume models, APIs, and plugins they do not control. Vendor data handling, training on customer data, and sub-processor use all become the organization's risk.",
+            "good": [
+              "Vendor AI risk assessment before onboarding",
+              "Contract terms covering data use, retention, and training on customer data",
+              "Ongoing review of vendors and their sub-processors"
+            ],
+            "questions": {
+              "F": "Do you assess the security and privacy risk of third-party vendors before onboarding them?",
+              "A": "Does that assessment cover AI vendors and AI features embedded in software you buy, including data use, retention, and training on your data?",
+              "G": "Do you assess and monitor vendors that supply agents, tool servers, plugins, or agent platforms, including their sub-processors?"
+            }
+          },
+          {
+            "id": "grc.usagecost",
+            "label": "AI Usage & Cost Governance",
+            "description": "Visibility and control over who uses AI, for what, and at what cost, including budgets, quotas, and spend limits.",
+            "why": "Unmanaged usage creates shadow AI and runaway spend. Misuse or agent loops can generate unintended expense, sometimes called denial of wallet, alongside the exposure.",
+            "good": [
+              "Usage and spend tracked by team, model, and use case",
+              "Budgets and quotas enforced per user or agent",
+              "Unusual usage reviewed alongside security alerts"
+            ],
+            "questions": {
+              "F": "Do you track technology usage and spend by team, with budgets or quotas?",
+              "A": "Do you have visibility into who uses AI, for what purpose, and at what cost, including unsanctioned (shadow) AI use?",
+              "G": "Are budgets, quotas, or spend limits enforced per agent, so a runaway agent loop cannot generate unbounded cost?"
+            }
+          }
+        ]
+      },
+      {
+        "id": "mon",
+        "kind": "Cross-cutting layer",
+        "name": "Monitoring & Observability",
+        "tagline": "Every domain in this model depends on detecting behavioral deviation in real time.",
+        "primary": "Would you see it, and could you prove what happened, if an AI system misbehaved?",
+        "capabilities": [
+          {
+            "id": "mon.logging",
+            "label": "Logging / Tracing",
+            "description": "Capturing a trustworthy record of AI activity: prompts, responses, model invocations, agent actions, tool calls, and data access, handled with appropriate masking.",
+            "why": "You cannot investigate or prove what you did not record. Agent chains and tool calls make AI behavior harder to reconstruct than a single application request.",
+            "good": [
+              "Prompts, responses, and tool calls logged for key AI applications",
+              "Sensitive data masked or handled appropriately in logs",
+              "Logs centralized and retained for investigation"
+            ],
+            "questions": {
+              "F": "Do you centrally collect and retain security logs from your core systems?",
+              "A": "Do you log prompts, responses, and model calls for your AI applications, with sensitive data masked?",
+              "G": "Do you log every agent action and tool call, so a multi-step run can be reconstructed end to end?"
+            }
+          },
+          {
+            "id": "mon.alerting",
+            "label": "Monitoring & Alerting",
+            "description": "Continuous watch on live AI behavior, with alerts on the abnormal: guardrail violations, information disclosure, or unexpected service usage.",
+            "why": "Policy and design-time review cannot catch what happens at runtime. Alerts turn raw logs into timely action.",
+            "good": [
+              "AI-specific detections beyond generic infrastructure alerts",
+              "Alerts integrated with security operations workflows",
+              "Thresholds tuned to keep noise low"
+            ],
+            "questions": {
+              "F": "Do you have continuous security monitoring, with alerts routed to a team that acts on them?",
+              "A": "Do you have AI-specific detections beyond generic infrastructure alerts, such as guardrail violations or unexpected data disclosure?",
+              "G": "Do alerts fire in real time on agent behavior, such as unexpected tool use or actions outside an agent's approved scope?"
+            }
+          },
+          {
+            "id": "mon.anomaly",
+            "label": "Anomaly Detection",
+            "description": "Detecting behavior that departs from a baseline: model and data drift, misuse, injection or jailbreak attempts, and unexpected tool or data access.",
+            "why": "AI systems can fail quietly. Outputs degrade or an agent behaves differently without any error being raised. Baselines make the unusual visible.",
+            "good": [
+              "Behavioral baselines for models and agents",
+              "Detection of injection attempts and anomalous patterns",
+              "Findings fed back into model and policy changes"
+            ],
+            "questions": {
+              "F": "Do you use baselines or analytics to detect anomalous behavior across your systems and users?",
+              "A": "Do you detect AI-specific anomalies, such as model or data drift, jailbreak and injection attempts, and misuse?",
+              "G": "Do you baseline agent behavior, so unexpected tool use or data access is flagged?"
+            }
+          },
+          {
+            "id": "mon.incident",
+            "label": "Incident Response",
+            "description": "A response plan and practiced playbooks for AI-related incidents, such as data leakage through a model, a compromised agent, or a poisoned knowledge base.",
+            "why": "Traditional playbooks assume human actors and deterministic systems. AI incidents need steps for pausing agents, rolling back models, and preserving AI-specific evidence.",
+            "good": [
+              "An AI-specific incident response plan that has been tested",
+              "Clear authority and steps to pause or disable a model or agent",
+              "Lessons learned fed back into policy and controls"
+            ],
+            "questions": {
+              "F": "Do you have a documented incident response plan that has been tested in the past year?",
+              "A": "Does that plan include AI-specific scenarios, such as data leakage through a model or a poisoned knowledge base?",
+              "G": "Can you quickly pause, isolate, or disable a compromised agent, with a playbook that covers it?"
+            }
+          },
+          {
+            "id": "mon.forensics",
+            "label": "AI Forensics & Immutable Retention",
+            "description": "Preserving tamper-resistant records of AI activity so incidents can be reconstructed: what was asked, what the model returned, what the agent did, and what data it touched.",
+            "why": "Without immutable evidence it is hard to show intent, scope, or impact after an AI incident, or to satisfy regulators and legal holds.",
+            "good": [
+              "Immutable retention of key AI logs and decisions",
+              "Ability to trace from user intent through agent actions to resource access",
+              "Retention periods aligned to legal and compliance needs"
+            ],
+            "questions": {
+              "F": "Do you retain security logs in a tamper-resistant way for investigations and compliance?",
+              "A": "Do you preserve tamper-resistant records of AI prompts, outputs, and model versions?",
+              "G": "Can you trace from user intent through agent actions to the resources an agent touched, using immutable records?"
+            }
+          },
+          {
+            "id": "mon.reporting",
+            "label": "Reporting",
+            "description": "Turning monitoring into decisions: findings and trends reported to owners, security leaders, and governance forums, and routed to incident response.",
+            "why": "Findings that never reach decision-makers change nothing. Reporting closes the loop between runtime evidence and governance.",
+            "good": [
+              "Regular reporting of AI security posture to owners and leadership",
+              "Findings routed to governance and incident response",
+              "Trends tracked to show whether risk is falling"
+            ],
+            "questions": {
+              "F": "Do you report security posture to control owners and leadership on a regular cadence?",
+              "A": "Is AI security posture included in that reporting?",
+              "G": "Are agent-related findings routed back to governance and incident response, with trends tracked over time?"
+            }
+          }
+        ]
+      },
+      {
+        "id": "data",
+        "kind": "Domain",
+        "name": "Data Risk (Data Protection & Privacy)",
+        "tagline": "Secures data throughout its lifecycle as it is collected, processed, retained, and consumed by AI systems and agents.",
+        "primary": "What data is flowing through AI systems, and is it protected?",
+        "capabilities": [
+          {
+            "id": "data.inventory",
+            "label": "Inventory & Classification",
+            "description": "A current inventory and classification of data, with documented ownership, extended to the data AI systems and agents can reach, ingest, or generate.",
+            "why": "AI pulls data from many sources, often more broadly than intended. If you do not know what data exists and how sensitive it is, you cannot control what an agent can reach.",
+            "good": [
+              "Data inventory and classification scheme with named owners",
+              "AI-reachable data sources explicitly included",
+              "Access granted to an agent at runtime reflected automatically"
+            ],
+            "questions": {
+              "F": "Do you maintain a data inventory and classification scheme, with documented ownership, across your environment?",
+              "A": "Does that inventory explicitly cover the data your AI systems and agents can reach, ingest, or generate?",
+              "G": "When an agent is granted a new data source or tool at runtime, is that access reflected in the inventory automatically?"
+            }
+          },
+          {
+            "id": "data.infoprot",
+            "label": "Information Protection",
+            "description": "Protecting sensitive data at rest, in transit, and in use: encryption, data loss prevention, and secure transfer, plus defenses against poisoning, extended to AI pipelines, embeddings, and outputs.",
+            "why": "Data can leak or be corrupted through new paths: embeddings, prompts, generated output, and agent-to-agent messages that traditional controls were never pointed at.",
+            "good": [
+              "Encryption and DLP applied across AI pipelines",
+              "DLP applied to what agents generate and send",
+              "Access to data governed by least privilege"
+            ],
+            "questions": {
+              "F": "Are sensitive data protected by encryption, DLP, and secure transfer controls at rest and in transit?",
+              "A": "Do those protections, plus poisoning defenses, extend to data moving through AI pipelines, embeddings, and model outputs?",
+              "G": "Is DLP applied to what an agent generates and sends, including communication between agents, not just static storage?"
+            }
+          },
+          {
+            "id": "data.flow",
+            "label": "Flow & Provenance",
+            "description": "Knowing where data comes from and where it goes: documented data flows, lineage, and provenance, so any AI answer can be traced back to its sources.",
+            "why": "AI answers blend many sources. Without provenance you cannot validate an answer, find a poisoned source, or trace which agent touched a piece of data.",
+            "good": [
+              "Data flow documentation that covers AI systems",
+              "Training data lineage tracked and verified before use",
+              "Ability to trace data across a multi-step agent chain"
+            ],
+            "questions": {
+              "F": "Do you maintain data flow documentation showing what data moves where across your systems?",
+              "A": "Could you trace, end to end, where the data behind a specific AI-generated answer came from?",
+              "G": "In a multi-step agent chain, could you trace which agent touched a given piece of data and where it sent it next?"
+            }
+          },
+          {
+            "id": "data.pdp",
+            "label": "Personal Data Processing",
+            "description": "Governing how personal data is processed by AI: purpose limitation, minimization, consent, sub-processor disclosure, and impact assessment for AI use cases.",
+            "why": "Models can ingest and surface personal data in ways people did not expect, and agents may act on personal data without explicit consent.",
+            "good": [
+              "Privacy impact assessments for AI use cases that touch personal data",
+              "Minimization enforced for what a model ingests",
+              "Consent captured and enforced before an agent acts"
+            ],
+            "questions": {
+              "F": "Is personal data processing governed through purpose limitation, sub-processor disclosure, and minimization?",
+              "A": "Do you perform a Data Protection Impact Assessment for AI use cases that touch personal data, and enforce minimization on what a model ingests?",
+              "G": "For an agent that processes personal data, is user consent captured and enforced before the agent acts?"
+            }
+          },
+          {
+            "id": "data.rights",
+            "label": "Individual Rights",
+            "description": "Honoring individual rights, such as access, correction, and deletion, for personal data that has passed through AI systems: prompts, logs, embeddings, and model memory.",
+            "why": "Personal data copied into a vector store or an agent's memory is easy to forget and hard to find, which makes honoring a request difficult.",
+            "good": [
+              "Request process that covers AI systems and their data stores",
+              "Personal data in embeddings and memory can be located",
+              "Deletion verified and documented"
+            ],
+            "questions": {
+              "F": "Could you fulfill a request to access, correct, or delete someone's personal data through your standard systems?",
+              "A": "Does that process cover personal data that has passed through AI systems, such as model memory, embeddings, prompts, and logs?",
+              "G": "If an agent copied that data into a vector store or its own memory, could you locate and delete it?"
+            }
+          },
+          {
+            "id": "data.pets",
+            "label": "Privacy-Enhancing Technologies",
+            "description": "Privacy-enhancing technologies, such as anonymization, de-identification, and differential privacy, applied to data used for analytics, training, and agent context.",
+            "why": "Training and context data can expose individuals even after obvious identifiers are removed. These techniques reduce exposure while keeping the data useful.",
+            "good": [
+              "De-identification applied before data is used for training or fine-tuning",
+              "Techniques extended to data an agent pulls into context at runtime",
+              "Residual re-identification risk assessed"
+            ],
+            "questions": {
+              "F": "Do you apply anonymization or de-identification to sensitive data used in analytics?",
+              "A": "Where sensitive data trains or fine-tunes a model, do you apply privacy-enhancing techniques such as anonymization or differential privacy?",
+              "G": "Are those same techniques applied to data an agent pulls into its working memory or context window at runtime?"
+            }
+          },
+          {
+            "id": "data.integrity",
+            "label": "Data Integrity",
+            "description": "Assurance that training, fine-tuning, and augmentation data have not been tampered with or poisoned, including integrity checks on agent memory stores.",
+            "why": "Poisoned or altered data changes model behavior without any visible breach. Integrity checks make tampering detectable.",
+            "good": [
+              "Integrity checks, such as hashes, on datasets and agent memory",
+              "Datasets versioned and changes tracked",
+              "Evaluation data protected and access controlled"
+            ],
+            "questions": {
+              "F": "Do you verify that data in your core systems has not been tampered with?",
+              "A": "Do you verify that training, fine-tuning, and augmentation data have not been poisoned or tampered with?",
+              "G": "Do you run integrity checks, such as checksums or hashes, on an agent's long-term memory store?"
+            }
+          },
+          {
+            "id": "data.vector",
+            "label": "Vector Store Security",
+            "description": "Securing vector databases and knowledge bases: access control, encryption, monitoring, and detection of unusual query patterns.",
+            "why": "Vector stores hold embeddings of sensitive content and are queried directly by AI. Weak access control or poisoned entries can leak or mislead.",
+            "good": [
+              "Access control and encryption on vector databases",
+              "Monitoring for unusual query patterns that suggest exfiltration",
+              "Entries validated before they are trusted"
+            ],
+            "questions": {
+              "F": "Is access to your knowledge repositories and databases controlled and reviewed?",
+              "A": "Is access to your vector databases and RAG knowledge bases controlled, monitored, and encrypted?",
+              "G": "Could you detect an agent making unusual query patterns against a vector store that might indicate exfiltration?"
+            }
+          },
+          {
+            "id": "data.rag",
+            "label": "RAG & Knowledge Base Security",
+            "description": "Securing retrieval-augmented generation end to end: what content is ingested, who can retrieve it, and how leakage through retrieved content or the model is prevented.",
+            "why": "RAG gives models live access to internal documents. Over-broad retrieval, instructions hidden in documents, and leakage of sensitive content are common failure points.",
+            "good": [
+              "Retrieval respects the requesting user's existing permissions",
+              "Ingested content reviewed for sensitive data and hidden instructions",
+              "Output checked to prevent unauthorized data leakage"
+            ],
+            "questions": {
+              "F": "Do your document repositories enforce user-level permissions on who can read what?",
+              "A": "Does RAG retrieval respect the requesting user's existing permissions, with ingested content reviewed for sensitive data?",
+              "G": "Is retrieved content screened for hidden instructions, and agent output checked for leakage, before the agent acts on it?"
+            }
+          }
+        ]
+      },
+      {
+        "id": "dev",
+        "kind": "Domain",
+        "name": "Development & Deployment",
+        "tagline": "Builds and ships AI and agentic systems securely across the SDLC, infrastructure, and change management processes.",
+        "primary": "Is AI being built and shipped through a secure pipeline?",
+        "capabilities": [
+          {
+            "id": "dev.threat",
+            "label": "Threat Modeling",
+            "description": "Threat modeling adapted for AI and agentic behavior: starting from business impact, mapping the data flow, and applying AI-specific frameworks.",
+            "why": "Reusing a traditional application template misses model, data, tool, and agent risks such as prompt injection, tool misuse, and delegation.",
+            "good": [
+              "Threat modeling is a standard step for AI projects",
+              "Starts from business impact, then the data flow diagram",
+              "Agentic behaviors such as tool use and delegation are modeled"
+            ],
+            "questions": {
+              "F": "Is threat modeling a standard step in your application development lifecycle?",
+              "A": "Is that threat modeling adapted for AI/ML components, rather than reused unchanged from a traditional application template?",
+              "G": "Do you threat model agentic behaviors, such as tool use, delegation, and autonomous action, using a framework adapted for agents?"
+            }
+          },
+          {
+            "id": "dev.sdlc",
+            "label": "Secure SDLC",
+            "description": "A secure development lifecycle that covers AI components: baseline requirements, testing, source and model asset control, developer training, and a formal security review of agent permissions before production.",
+            "why": "AI adds model artifacts, serialized models, prompts, and configuration that a traditional SDLC does not cover.",
+            "good": [
+              "All AI code and model assets tracked in approved systems",
+              "Developers trained on AI-specific secure coding",
+              "Pre-production review of an agent's permissions and behavior"
+            ],
+            "questions": {
+              "F": "Do you have a secure SDLC, with policies, baseline requirements, testing, and source code management applied consistently across teams?",
+              "A": "Are developers trained on AI/ML secure coding practices, such as validating serialized models and avoiding insecure deserialization?",
+              "G": "Before an agent goes to production, is there a formal security review of its permissions and behavior, separate from a general app review?"
+            }
+          },
+          {
+            "id": "dev.infra",
+            "label": "Infrastructure Security",
+            "description": "Hardening and segmenting the infrastructure that runs AI workloads: separate dev, test, and production, scanned containers, runtime restrictions, and secure-by-default configuration for agentic components.",
+            "why": "Model hosting and agent runtimes are high-value and often built quickly. Default settings may leave logging off or administrative interfaces open.",
+            "good": [
+              "Environments segregated and treated as immutable by default",
+              "AI workloads scanned and hardened like other production systems",
+              "Agent components deployed with logging on and admin access restricted"
+            ],
+            "questions": {
+              "F": "Are your environments segregated (dev, test, prod) and your infrastructure hardened and immutable by default?",
+              "A": "Is the infrastructure that hosts AI or model workloads scanned and hardened with that same rigor, including containers and runtime restrictions?",
+              "G": "Are agentic components deployed secure by default, with logging on and administrative interfaces restricted?"
+            }
+          },
+          {
+            "id": "dev.vuln",
+            "label": "Vulnerability Management",
+            "description": "Finding and fixing vulnerabilities across AI systems: applications, libraries, models, and agent toolchains, with defined remediation timelines.",
+            "why": "AI stacks depend on fast-moving libraries and pretrained models that can carry vulnerabilities or backdoors.",
+            "good": [
+              "Program explicitly covers AI/ML components and dependencies",
+              "Defined remediation SLA for agent toolchain vulnerabilities",
+              "Findings prioritized by risk"
+            ],
+            "questions": {
+              "F": "Do you identify and remediate vulnerabilities in your applications and third-party dependencies on a defined schedule?",
+              "A": "Does that program cover AI/ML components, models, and libraries?",
+              "G": "Is there a defined remediation SLA for vulnerabilities found in an autonomous agent's toolchain or runtime?"
+            }
+          },
+          {
+            "id": "dev.change",
+            "label": "Change Management",
+            "description": "Controlled change for AI: approvals, baselines, and rollback for changes to code, model versions, prompts, configurations, and agent permissions.",
+            "why": "A prompt or model version change can alter behavior as much as a code change, yet it is often made informally.",
+            "good": [
+              "Model, prompt, and configuration changes follow the same process as code",
+              "Agent permission changes reviewed before going live",
+              "Rollback to a known-good state is possible"
+            ],
+            "questions": {
+              "F": "Do changes to production systems follow a formal process with approval, baselines, and rollback?",
+              "A": "Does that same process apply to changes in model versions, prompts, and AI configurations?",
+              "G": "Are changes to an agent's code, configuration, or permissions reviewed and approved before they go live?"
+            }
+          },
+          {
+            "id": "dev.aicloud",
+            "label": "AI/Cloud Mapping",
+            "description": "Mapping which AI components, models, services, and dependencies run where, producing a living inventory of the AI estate across cloud and SaaS.",
+            "why": "You cannot secure what you cannot locate. AI services spread across clouds and vendors, and the provenance of models and libraries is hard to trace without a map.",
+            "good": [
+              "A current map of AI services, models, and dependencies",
+              "Third-party and pretrained components identified with provenance",
+              "Map updated as systems change"
+            ],
+            "questions": {
+              "F": "Do you maintain an inventory of the applications and services running in your cloud and SaaS environments?",
+              "A": "Do you maintain a current map of your AI services, models, and dependencies, including third-party and pretrained components?",
+              "G": "Does that map show which agents run where, what they connect to, and what they can change?"
+            }
+          },
+          {
+            "id": "dev.iac",
+            "label": "Config & IaC Controls",
+            "description": "Managing AI infrastructure and configuration as reviewed, versioned code, with policy checks and the ability to roll back.",
+            "why": "Misconfigured AI infrastructure, such as exposed endpoints or over-broad permissions, is a common and avoidable failure. Configuration as code makes it reviewable and repeatable.",
+            "good": [
+              "AI infrastructure defined in version-controlled code",
+              "Policy checks block insecure configurations before deployment",
+              "Configuration drift detected and rolled back"
+            ],
+            "questions": {
+              "F": "Is your infrastructure defined as version-controlled code, with policy checks before deployment?",
+              "A": "Does that extend to AI infrastructure, such as model endpoints and vector databases, with insecure configurations blocked?",
+              "G": "Are agent runtimes and their permissions defined as code, with configuration drift detected and rolled back?"
+            }
+          }
+        ]
+      },
+      {
+        "id": "iam",
+        "kind": "Domain",
+        "name": "Identity & Access Management",
+        "tagline": "Establishes and enforces trusted identities for agents, users, and services, treating agent identity as its own governed category.",
+        "primary": "Who or what is acting, and are they allowed to?",
+        "capabilities": [
+          {
+            "id": "iam.inventory",
+            "label": "Inventory",
+            "description": "A current, authoritative inventory of every human and non-human identity, with AI agents and model service accounts tracked as their own class.",
+            "why": "Agents can multiply quickly and often share credentials. Without an inventory you cannot assign ownership or revoke access.",
+            "good": [
+              "Every agent instance has its own traceable identity",
+              "Agents and model service accounts tracked as a distinct class",
+              "Inventory maintained alongside the human IAM program"
+            ],
+            "questions": {
+              "F": "Do you maintain a current, authoritative inventory of every human and service identity in your environment?",
+              "A": "Does that inventory explicitly include AI agents and model service accounts as a distinct, tracked identity class?",
+              "G": "Does each agent instance have its own unique, traceable machine identity, rather than sharing a credential?"
+            }
+          },
+          {
+            "id": "iam.uam",
+            "label": "User Access Management",
+            "description": "Granting, reviewing, and revoking access using least privilege, extended to AI agents so that access is tied to the task and the deployment lifecycle.",
+            "why": "Agents tend to inherit broad, convenient access, and nobody remembers to clean it up when the agent is retired.",
+            "good": [
+              "Agents provisioned through the same least-privilege process",
+              "Access reviewed on a regular schedule",
+              "Access revoked automatically when an agent is retired"
+            ],
+            "questions": {
+              "F": "Are access rights granted, reviewed, and revoked for human users, with least privilege actually enforced?",
+              "A": "Are AI agents provisioned through that same least-privilege, need-to-know process, rather than inheriting broad access?",
+              "G": "Is agent access reviewed and revoked automatically, tied to the deployment lifecycle?"
+            }
+          },
+          {
+            "id": "iam.pam",
+            "label": "Privileged Access Management",
+            "description": "Controlling elevated access with segregation, monitoring, and time limits, including agents that need privileged access: just-in-time elevation and session recording.",
+            "why": "A privileged agent acting autonomously can do damage at machine speed. Standing privilege magnifies any mistake or compromise.",
+            "good": [
+              "Privileged agent access routed through the corporate PAM solution",
+              "Just-in-time elevation with session recording",
+              "Privilege time-limited and monitored"
+            ],
+            "questions": {
+              "F": "Is privileged or elevated human access segregated, monitored, and time-limited?",
+              "A": "When an AI agent needs elevated access, does it route through that same privileged access discipline?",
+              "G": "Are agents that need privileged access integrated into your PAM solution, with session recording and just-in-time elevation?"
+            }
+          },
+          {
+            "id": "iam.authn",
+            "label": "Authentication",
+            "description": "Verifying who or what is acting, with strong authentication for people and for AI agents: short-lived, rotated credentials rather than static API keys.",
+            "why": "Static, long-lived keys are the weakest link in many agent environments and are easily leaked or reused.",
+            "good": [
+              "Strong authentication, such as MFA or certificates, for people and services",
+              "Agent credentials short-lived and automatically rotated",
+              "Access to and from models controlled with enterprise IAM practices"
+            ],
+            "questions": {
+              "F": "Do you require strong authentication, such as MFA or certificates, for human and service account access?",
+              "A": "Do AI agents and automated systems that access sensitive data authenticate with that same strength, rather than static API keys?",
+              "G": "Are agent credentials short-lived and automatically rotated?"
+            }
+          },
+          {
+            "id": "iam.session",
+            "label": "Session & Authorization Management",
+            "description": "Scoping and expiring sessions and authorization so that AI-driven access is contextual: tied to the task and data sensitivity, time-limited, and ended automatically.",
+            "why": "A standing grant gives an agent far more reach than any single task needs.",
+            "good": [
+              "Authorization contextual to task and data sensitivity",
+              "Agent sessions time-limited and scoped to a task",
+              "Restrictions on sensitive actions"
+            ],
+            "questions": {
+              "F": "Are sessions and authorization scoped and expired for human users who access sensitive systems?",
+              "A": "Is authorization for AI-driven access contextual, tied to task and data sensitivity, rather than a standing grant?",
+              "G": "Are agent sessions time-limited and scoped to a specific task, ending automatically on completion?"
+            }
+          }
+        ]
+      },
+      {
+        "id": "model",
+        "kind": "Domain",
+        "name": "Model Security",
+        "tagline": "Protects AI models from tampering, theft, and adversarial manipulation across their full lifecycle.",
+        "primary": "Can the model itself be trusted, tampered with, or stolen?",
+        "capabilities": [
+          {
+            "id": "model.govlife",
+            "label": "Governance & Lifecycle Management",
+            "description": "Documented ownership, versioning, and approval for models and agents, with a model registry, an accountable owner for each, and the ability to track and roll back any version through to retirement.",
+            "why": "Without a registry and owners, unapproved or untracked models reach production and nobody is accountable for their behavior. Models change through retraining and updates. Without lifecycle tracking you cannot reproduce results or return to a known-good model.",
+            "good": [
+              "Model registry with documentation and versioning",
+              "Models registered, approved, and promoted in a controlled way",
+              "A documented owner for every model and agent",
+              "Model artifacts, metrics, and runs tracked end to end",
+              "Ability to roll back to a known-good version"
+            ],
+            "questions": {
+              "F": "Do you maintain documentation, versioning, and clear ownership for the software and data assets you run in production?",
+              "A": "Do you maintain a model registry with documentation, versioning, and the ability to roll back to a known-good model?",
+              "G": "Is there a clear, documented owner accountable for each agent's actions and decisions, mapped like a RACI chart?"
+            }
+          },
+          {
+            "id": "model.supplychain",
+            "label": "Supply Chain",
+            "description": "Verifying the integrity and provenance of models, model artifacts, libraries, and third-party model APIs before they are used.",
+            "why": "Pretrained models and libraries can contain malware or backdoors, and borrowed model endpoints can be swapped or abused.",
+            "good": [
+              "Third-party libraries and models restricted and vetted",
+              "Pretrained models scanned for malware and backdoors",
+              "Provenance recorded for model artifacts"
+            ],
+            "questions": {
+              "F": "Do you vet and track third-party software components and dependencies before they enter production?",
+              "A": "Do you verify the integrity and provenance of models and model artifacts, including third-party model APIs, before deployment?",
+              "G": "Are there controls, such as watermarking or authenticated endpoints, to detect or prevent unauthorized reuse of a model that an agent can call directly?"
+            }
+          },
+          {
+            "id": "model.devtrain",
+            "label": "Development & Training",
+            "description": "Treating the training and fine-tuning pipeline as a secured environment, with safeguards against data poisoning, adversarial manipulation, and unvalidated feedback loops.",
+            "why": "A compromise at training time shapes every future output and is hard to detect later.",
+            "good": [
+              "Training environment secured on par with production",
+              "Training and evaluation data protected from poisoning",
+              "Agent feedback validated before it influences the model"
+            ],
+            "questions": {
+              "F": "Is your data science or ML training pipeline treated as a secured environment, on par with production infrastructure?",
+              "A": "Do you have safeguards to detect or prevent data poisoning and adversarial manipulation during training or fine-tuning?",
+              "G": "If an agent feeds data back into a fine-tuning or feedback loop, is it validated before it influences the model?"
+            }
+          },
+          {
+            "id": "model.redteam",
+            "label": "Red Teaming",
+            "description": "Adversarial testing of models, applications, and agents, including prompt-based attacks and agentic behaviors such as chained tool use, delegation, and goal drift.",
+            "why": "Models respond to inputs nobody designed for. Testing only normal behavior misses how the system fails under attack.",
+            "good": [
+              "Red teaming scaled to the system's risk and use",
+              "Covers agentic behaviors, not only single-turn prompts",
+              "Repeated as models and prompts change"
+            ],
+            "questions": {
+              "F": "Is your application or infrastructure formally penetration tested at least once a year?",
+              "A": "Are your models red-teamed for adversarial and prompt-based attacks on a defined schedule?",
+              "G": "Does that red teaming cover agentic behaviors, such as chained tool use, delegation, and goal drift, not just single-turn prompt attacks?"
+            }
+          },
+          {
+            "id": "model.explain",
+            "label": "Explainability & Interpretability",
+            "description": "Being able to explain and interpret how a model reaches its outputs well enough to review, challenge, and defend decisions, while limiting disclosure of sensitive technical detail.",
+            "why": "Opaque decisions are hard to audit or trust, but over-sharing model details gives attackers a head start.",
+            "good": [
+              "Documentation of model purpose, limits, and known weaknesses",
+              "Explanations suitable for review in higher-risk use cases",
+              "Public disclosure limited to what is appropriate"
+            ],
+            "questions": {
+              "F": "Do you document the purpose, limits, and known weaknesses of systems that support important decisions?",
+              "A": "For your AI models, do you document purpose, limits, and known weaknesses, with explanations suitable for review in higher-risk use cases?",
+              "G": "Can you review why an agent chose a given action, including the reasoning and tool steps behind it?"
+            }
+          },
+          {
+            "id": "model.theft",
+            "label": "Theft & Extraction Protection",
+            "description": "Protecting models and model assets from theft and extraction: access control, encryption, rate limiting, and defenses against inversion and repeated-query attacks.",
+            "why": "Models and the data inside them are valuable intellectual property. Attackers can copy or approximate a model through its API, or infer what it was trained on.",
+            "good": [
+              "Strict access control and encryption for models and artifacts",
+              "Rate limiting and monitoring of model access",
+              "Protection against extraction and inversion attacks"
+            ],
+            "questions": {
+              "F": "Are your proprietary software and algorithms protected by access control and encryption?",
+              "A": "Are your models and model artifacts protected with strict access control, encryption, and rate limiting?",
+              "G": "Could you detect or block extraction and inversion attempts, such as repeated-query patterns, against a model that agents call?"
+            }
+          },
+          {
+            "id": "model.guardrails",
+            "label": "Output Guardrails",
+            "description": "Controls on what a model may produce and how its output is used: filtering and validation for accuracy, sensitive data, and unsafe content.",
+            "why": "Models can generate incorrect, misleading, or harmful output, and downstream systems or people may act on it.",
+            "good": [
+              "Output checked before it is shown or acted on",
+              "Sensitive data filtered from responses",
+              "Out-of-bounds output blocked or escalated"
+            ],
+            "questions": {
+              "F": "Do your applications validate and filter output before it is shown to users or used downstream?",
+              "A": "Is model output checked for accuracy, sensitive data, and unsafe content before it is shown or acted on?",
+              "G": "Is the output an agent passes to other agents, tools, or systems validated before use, with out-of-bounds output blocked or escalated?"
+            }
+          },
+          {
+            "id": "model.runtime",
+            "label": "Runtime",
+            "description": "Securing the model while it runs: a hardened and isolated runtime, separation of trusted instructions from untrusted input, output sanitization, and quotas on inference.",
+            "why": "Models blur the line between instructions and data. Treating a model as untrusted code at runtime limits the damage if it misbehaves.",
+            "good": [
+              "Models run in isolated, hardened environments",
+              "Trusted instructions distinguished from untrusted input",
+              "Rate limits and quotas on inference calls"
+            ],
+            "questions": {
+              "F": "Do your applications validate and sanitize input and output, for example against injection attacks?",
+              "A": "Does the model distinguish trusted system instructions from untrusted user or retrieved input at runtime, and is output sanitized before use?",
+              "G": "Are there rate limits and resource quotas on model inference calls, so an agent loop cannot overwhelm or exhaust the model?"
+            }
+          },
+          {
+            "id": "model.resilience",
+            "label": "Resilience",
+            "description": "Keeping AI services safe and available when models fail, degrade, or are attacked: integrity checks, fallbacks, and graceful failure.",
+            "why": "Agents that retry forever or take an unsupervised fallback action can make a failure worse.",
+            "good": [
+              "A fallback when a model is unavailable or found tampered with",
+              "Agents fail safely mid-task",
+              "Protection against resource exhaustion and unexpected cost"
+            ],
+            "questions": {
+              "F": "Do you have tested fallbacks for when a critical service fails or becomes unavailable?",
+              "A": "If a model fails, degrades, or is found to have been tampered with, do you have integrity checks and a fallback?",
+              "G": "If a model an agent depends on fails mid-task, does the agent fail safely, rather than retrying indefinitely or taking an unsupervised fallback action?"
+            }
+          },
+          {
+            "id": "model.portability",
+            "label": "Model Portability Testing",
+            "description": "Testing that AI applications keep working safely when the underlying model changes, such as switching providers or versions.",
+            "why": "Behavior, safety filters, and costs differ between models. Switching without testing can silently weaken controls or break workflows.",
+            "good": [
+              "Applications tested against alternate models before switching",
+              "Guardrails and prompts re-validated after model changes",
+              "Fallback options documented"
+            ],
+            "questions": {
+              "F": "Do you test applications for compatibility and security before changing a major dependency or provider?",
+              "A": "Are AI applications tested against alternate models or versions before you switch, with prompts and guardrails re-validated?",
+              "G": "Are agent behaviors and permissions re-tested whenever the underlying model changes?"
+            }
+          }
+        ]
+      },
+      {
+        "id": "inter",
+        "kind": "Domain",
+        "name": "Interaction & Tools",
+        "tagline": "Manages the risks associated with agents taking autonomous action, using tools, and interacting via APIs and protocols.",
+        "primary": "What can an agent actually do, and within what boundaries?",
+        "capabilities": [
+          {
+            "id": "inter.api",
+            "label": "API Security",
+            "description": "Securing the APIs and services that AI systems call and expose: authentication, rate limiting, an inventory of tools available to agents, and limits on cost and resource use per agent.",
+            "why": "Teams often open APIs more permissively for AI convenience, and agents can call them far faster than people.",
+            "good": [
+              "APIs authenticated and rate-limited, with the same rigor for AI",
+              "Inventory of every tool and API available to agents",
+              "Hard limits on cost and consumption per agent"
+            ],
+            "questions": {
+              "F": "Are the APIs in your environment secured, authenticated, and rate-limited as a general practice?",
+              "A": "Are the APIs and tools an AI agent calls secured and rate-limited with that same rigor, rather than opened up more permissively for convenience?",
+              "G": "Do you maintain an inventory of every tool and API available to agents, with hard limits on cost and resource use per agent?"
+            }
+          },
+          {
+            "id": "inter.mcp",
+            "label": "MCP Server & Client",
+            "description": "Securing the MCP (Model Context Protocol) servers that expose tools and data to agents, and the clients that connect to them: authentication, scoped permissions, sandboxing, and vetting of third-party servers before connecting.",
+            "why": "Tool servers extend what an AI can do. A poorly secured or untrusted server becomes a path for misuse. A client that trusts any server it is pointed at can be steered into using malicious or unintended tools.",
+            "good": [
+              "Servers authenticated and permission-limited",
+              "Third-party servers treated as untrusted code by default",
+              "Tool invocations logged",
+              "Approved list of tool servers an agent may connect to",
+              "Server identity verified before connection"
+            ],
+            "questions": {
+              "F": "Do you vet and authenticate any third-party service or integration before connecting it to your systems?",
+              "A": "If you use MCP or a similar protocol, do you vet and authenticate the tool servers an AI agent connects to?",
+              "G": "Are third-party plugins and tool servers treated as untrusted code by default, sandboxed and permission-limited, rather than trusted once connected?"
+            }
+          },
+          {
+            "id": "inter.boundaries",
+            "label": "Agent Security Boundaries",
+            "description": "Limiting what an agent, tool, or plugin can reach: sandboxing and isolation that contain a compromise, hardened against prompt injection.",
+            "why": "An agent manipulated by its own input can try to breach its own limits. Boundaries limit the blast radius.",
+            "good": [
+              "Tools and plugins sandboxed to their intended scope",
+              "Boundaries hardened against prompt injection",
+              "Model inputs and outputs monitored"
+            ],
+            "questions": {
+              "F": "Do you sandbox or isolate code execution in general, to contain a compromise?",
+              "A": "Do sandboxing or boundary controls stop an AI tool or plugin from reaching systems or data outside its intended scope?",
+              "G": "Are those boundaries hardened against prompt injection, where an agent is manipulated by its own input into breaching its boundary?"
+            }
+          },
+          {
+            "id": "inter.memory",
+            "label": "Memory & Cache Protection",
+            "description": "Protecting an agent's memory, cache, and context window from tampering and leakage, with limits that prevent runaway recursion.",
+            "why": "Persistent memory carries information between sessions. Poisoned or leaked memory affects future behavior, and loops can exhaust resources.",
+            "good": [
+              "Context and cache protected from tampering and leakage",
+              "Depth limits and loop detection on recursive calls",
+              "Memory retention defined"
+            ],
+            "questions": {
+              "F": "Is your application cache secured against tampering and unauthorized access?",
+              "A": "Is an AI system's cache or context window protected from tampering and leakage?",
+              "G": "Is there a depth limit or loop detector to stop an agent from recursively calling itself or other agents indefinitely?"
+            }
+          },
+          {
+            "id": "inter.agency",
+            "label": "Agency (Human-in-the-Loop)",
+            "description": "Deciding where a human must approve what an AI proposes or does, especially for high-risk or irreversible actions such as deleting data, moving funds, or deploying code.",
+            "why": "Autonomous action at machine speed can repeat a mistake across systems before anyone notices.",
+            "good": [
+              "Mandatory human approval for high-risk, irreversible actions",
+              "Human review aligned to use case and risk",
+              "Approvals recorded"
+            ],
+            "questions": {
+              "F": "For high-risk or irreversible actions in general operations, is there a mandatory human approval step?",
+              "A": "Is an AI-generated recommendation for a high-risk action reviewed by a human before anything happens?",
+              "G": "For high-risk or irreversible actions an agent can take, such as deleting data, moving funds, or deploying code, is a human approval gate mandatory before it executes?"
+            }
+          },
+          {
+            "id": "inter.autonomy",
+            "label": "Autonomy",
+            "description": "Setting and enforcing limits on what AI may do without supervision: real-time guardrails that inspect planned actions and block those that violate policy.",
+            "why": "The more autonomy an agent has, the more a wrong decision costs. Guardrails keep actions inside expected parameters.",
+            "good": [
+              "Explicit autonomy levels per use case",
+              "Real-time guardrails inspect actions before execution",
+              "Out-of-parameter actions stopped"
+            ],
+            "questions": {
+              "F": "Are there constraints on what an automated process is allowed to do unsupervised?",
+              "A": "Are there guardrails that stop an AI system's output from being acted on when it falls outside expected parameters?",
+              "G": "Do real-time guardrails inspect an agent's planned action before execution and block anything that violates policy?"
+            }
+          },
+          {
+            "id": "inter.promptval",
+            "label": "Prompt & Tool Invocation Validation",
+            "description": "Validating prompts and tool invocations before they are acted on: checking that a requested action matches the user's intent and the agent's allowed goals, and screening for injected instructions.",
+            "why": "Indirect prompt injection, where hidden instructions arrive in content the agent reads, can steer an agent toward actions nobody intended.",
+            "good": [
+              "Tool calls validated against intent and policy",
+              "Injected instructions detected and blocked",
+              "Suspicious invocations logged and reviewed"
+            ],
+            "questions": {
+              "F": "Do your applications validate and sanitize user input before acting on it?",
+              "A": "Do you screen prompts and retrieved content for injected instructions before a model acts on them?",
+              "G": "Do you validate each agent tool call against the user's intent and the agent's allowed goals before it executes?"
+            }
+          }
+        ]
+      },
+      {
+        "id": "agents",
+        "kind": "Domain",
+        "name": "Agents (Multi-Agent Coordination Security)",
+        "tagline": "Addresses the unique threats introduced when multiple agents interact, delegate, and collaborate.",
+        "primary": "What happens when agents talk to, delegate to, or collude with each other?",
+        "capabilities": [
+          {
+            "id": "agents.comms",
+            "label": "Communications Trust & Assurance",
+            "description": "Establishing trust between agents and services: how agents authenticate each other and how impersonation is detected.",
+            "why": "In a multi-agent system, a forged or hijacked message can spread through the whole chain.",
+            "good": [
+              "Agents authenticate each other, not only users",
+              "The same standard as other service-to-service communication",
+              "Impersonation can be detected"
+            ],
+            "questions": {
+              "F": "Do the services in your environment authenticate to each other, for example with mutual TLS or service identity?",
+              "A": "Is that same standard extended to communication between AI components and services?",
+              "G": "Do agents authenticate each other, and could you detect one agent impersonating another?"
+            }
+          },
+          {
+            "id": "agents.coord",
+            "label": "Coordination Management",
+            "description": "Managing how agents work together: delegation, shared resources, and a predefined resolution when goals conflict.",
+            "why": "Agents with conflicting goals or competing for resources behave less predictably than deterministic automation.",
+            "good": [
+              "A deterministic protocol for conflicting goals",
+              "Rules for shared resources",
+              "Coordination behavior observable"
+            ],
+            "questions": {
+              "F": "When two automated processes compete for the same resource, is there a defined resolution mechanism?",
+              "A": "Does that mechanism account for AI-driven processes that may behave less predictably than deterministic automation?",
+              "G": "When two agents have conflicting goals or want the same resource, is there a predefined, deterministic resolution protocol?"
+            }
+          },
+          {
+            "id": "agents.knowledge",
+            "label": "Shared Knowledge Integrity",
+            "description": "Protecting shared memory and knowledge stores that multiple agents read from and write to, so one agent cannot poison what another relies on.",
+            "why": "A single poisoned entry can propagate through every agent that trusts it.",
+            "good": [
+              "Shared stores validated and access controlled",
+              "Writes attributable to a specific agent",
+              "Integrity checks on shared memory"
+            ],
+            "questions": {
+              "F": "Is a shared data store that multiple applications read from and write to protected from corruption?",
+              "A": "Is a shared knowledge base or memory store that multiple AI components draw from protected and validated?",
+              "G": "Is shared memory that multiple agents read from and write to protected, so one agent cannot poison what another relies on?"
+            }
+          },
+          {
+            "id": "agents.network",
+            "label": "Network Protection",
+            "description": "Segmenting networks so a compromised agent or AI workload is contained, and detecting agents coordinating to overwhelm a shared service.",
+            "why": "AI workloads mixed in with general traffic widen the blast radius of any compromise.",
+            "good": [
+              "AI workloads placed in their own segmented zones",
+              "A compromised agent can be contained",
+              "Collective overload patterns detectable"
+            ],
+            "questions": {
+              "F": "Is your network segmented into zones to contain a compromised service?",
+              "A": "Are AI workloads placed in their own segmented zones, rather than mixed in with general application traffic?",
+              "G": "Could you contain a compromised agent through segmentation, and detect multiple agents coordinating to overwhelm a shared service?"
+            }
+          },
+          {
+            "id": "agents.behavior",
+            "label": "Behavior Analytics",
+            "description": "Understanding what agents are doing across the whole fleet: baselines and analytics that reveal emergent patterns no single agent's logs would show.",
+            "why": "Some problems only appear in aggregate, for example many agents drifting in the same direction.",
+            "good": [
+              "Fleet-wide behavior analytics",
+              "Anomalous behavior in individual AI systems detected",
+              "Emergent patterns investigated"
+            ],
+            "questions": {
+              "F": "Do you monitor for anomalous behavior patterns across your fleet of services?",
+              "A": "Does that monitoring extend to anomalous behavior in individual AI systems, not just infrastructure metrics?",
+              "G": "Could you detect an unexpected, emergent pattern across your whole agent population, not just within one agent's logs?"
+            }
+          },
+          {
+            "id": "agents.resilience",
+            "label": "Resilience & Observability",
+            "description": "Tracing and tolerating failure across agent chains: if one agent fails or acts maliciously, the impact can be traced and the system continues safely.",
+            "why": "Failures cascade through delegation chains. Traceability and fault tolerance limit the impact.",
+            "good": [
+              "Impact of a failing agent traceable across the workflow",
+              "System tolerates a faulty participant",
+              "Failures surface in observability"
+            ],
+            "questions": {
+              "F": "If one service in a chain fails, can you trace the downstream impact across the rest of the workflow?",
+              "A": "Can you trace the impact of an AI component's failure or bad output through the rest of a workflow?",
+              "G": "If one agent in a chain fails or acts maliciously, can you trace the impact, and does the system keep running safely without it?"
+            }
+          },
+          {
+            "id": "agents.skills",
+            "label": "Skill/Plugin Integrity & Reputation",
+            "description": "Verifying the integrity and reputation of the skills and plugins that agents load: provenance, signing, review, and trust ratings before use.",
+            "why": "Third-party skills extend what an agent can do and can carry hidden behavior.",
+            "good": [
+              "Skills and plugins taken from vetted sources",
+              "Integrity verified and reputation assessed",
+              "Unapproved skills blocked"
+            ],
+            "questions": {
+              "F": "Do you restrict software installs and extensions to vetted, approved sources?",
+              "A": "Do you restrict AI plugins and extensions to vetted, approved sources?",
+              "G": "Are the skills and plugins an agent loads verified for provenance and integrity, with unapproved ones blocked?"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
