@@ -15,6 +15,24 @@ SQLite database, not a spreadsheet.
 The question text comes from the two source files (the Excel workbook and the HTML questionnaire, whose
 questions are identical) and lives in [`data/questionnaire.json`](data/questionnaire.json).
 
+## Hosted version (claude.ai)
+
+`hosted/` holds a version that runs as a claude.ai artifact page, with no server to run. Answers are saved
+to the page's built-in database, one record per person's Claude account:
+
+| Collection | One document per person | Who can read / write |
+|------------|-------------------------|----------------------|
+| `assessments/<user>` | status, profile, progress | the person themselves, plus the page's owner and editors |
+| `gov/<user>` | governance answers | same |
+| `sec/<user>` | security answers | same |
+
+The owner and editors get an **All responses** page with a readiness summary per respondent, reopen and
+delete, and CSV/JSON exports. Respondents need **Contributor** access to the page to save answers; Viewers
+can only read. Each Claude account fills in one questionnaire.
+
+The published page is built from `hosted/index.html`, `hosted/app.js`, and the shared `public/styles.css`,
+`public/rules.js`, `public/report.js`, and `data/questionnaire.json`.
+
 ## Run it on your computer
 
 1. **Install Node.js 22.13 or later** from <https://nodejs.org> (choose the LTS version). To check, run
