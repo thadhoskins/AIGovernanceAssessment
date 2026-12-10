@@ -3,7 +3,8 @@
  * AI Governance & Security Readiness Questionnaire: web form backed by SQLite.
  * No third-party packages: node:http for the server, node:sqlite for storage.
  *
- *   PORT            port to listen on (default 3000)
+ *   PORT            port to listen on (default 8417)
+ *   HOST            address to listen on (default 127.0.0.1; use 0.0.0.0 to allow other machines)
  *   DB_FILE         SQLite file (default ./data/responses.db)
  *   ADMIN_PASSWORD  enables /admin (HTTP Basic auth, any username). Admin is off when unset.
  *   BRAND_NAME      organization name shown in the header (optional)
@@ -281,11 +282,23 @@ function createApp(options) {
 module.exports = { createApp, QUESTIONNAIRE };
 
 if (require.main === module) {
-  const port = Number(process.env.PORT) || 3000;
+  const port = Number(process.env.PORT) || 8417;
+  // Local runs listen on this computer only; set HOST=0.0.0.0 to accept connections from other machines.
+  const host = process.env.HOST || '127.0.0.1';
   const server = createApp();
-  server.listen(port, () => {
-    console.log('Questionnaire running at http://localhost:' + port);
-    console.log(process.env.ADMIN_PASSWORD ? 'Admin dashboard: http://localhost:' + port + '/admin'
+  server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+      console.error('Port ' + port + ' is already in use by another program. Start the questionnaire on a free port, for example:');
+      console.error('  PORT=' + (port + 1) + ' npm start');
+    } else {
+      console.error(err);
+    }
+    process.exit(1);
+  });
+  server.listen(port, host, () => {
+    const base = 'http://' + (host === '0.0.0.0' || host === '127.0.0.1' ? 'localhost' : host) + ':' + port;
+    console.log('Questionnaire running at ' + base);
+    console.log(process.env.ADMIN_PASSWORD ? 'Admin dashboard: ' + base + '/admin'
       : 'Admin dashboard is disabled. Set ADMIN_PASSWORD to enable it.');
   });
 }

@@ -23,11 +23,14 @@ Needs Node.js 22.13 or later. There are no npm dependencies: the server uses `no
 ADMIN_PASSWORD='choose-a-strong-password' npm start
 ```
 
-Then open <http://localhost:3000> for the questionnaire and <http://localhost:3000/admin> for the responses.
+Then open <http://localhost:8417> for the questionnaire and <http://localhost:8417/admin> for the responses.
+
+The terminal prints the exact address. If port 8417 is taken by another program, the server stops with a message; pick another port with `PORT=9000 npm start`.
 
 | Variable         | Default                 | Purpose |
 |------------------|-------------------------|---------|
-| `PORT`           | `3000`                  | Port to listen on |
+| `PORT`           | `8417`                  | Port to listen on |
+| `HOST`           | `127.0.0.1`             | Address to listen on. `0.0.0.0` accepts connections from other machines |
 | `DB_FILE`        | `./data/responses.db`   | SQLite database file |
 | `ADMIN_PASSWORD` | *(unset: admin is off)* | Password for the `/admin` dashboard and admin API |
 | `BRAND_NAME`     | *(empty)*               | Organization name shown in the header |
@@ -40,7 +43,7 @@ docker build -t ai-readiness .
 ```
 
 ```bash
-docker run -p 3000:3000 -e ADMIN_PASSWORD='choose-a-strong-password' -v ai-readiness-data:/var/lib/questionnaire ai-readiness
+docker run -p 8417:8417 -e ADMIN_PASSWORD='choose-a-strong-password' -v ai-readiness-data:/var/lib/questionnaire ai-readiness
 ```
 
 Put it behind HTTPS (a reverse proxy or your platform's TLS) before sharing it outside your network.

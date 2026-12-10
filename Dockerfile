@@ -4,9 +4,9 @@ COPY package.json server.js ./
 COPY lib ./lib
 COPY public ./public
 COPY data/questionnaire.json ./data/questionnaire.json
-ENV NODE_ENV=production PORT=3000 DB_FILE=/var/lib/questionnaire/responses.db
+ENV NODE_ENV=production PORT=8417 HOST=0.0.0.0 DB_FILE=/var/lib/questionnaire/responses.db
 RUN mkdir -p /var/lib/questionnaire && chown node:node /var/lib/questionnaire
 USER node
 VOLUME ["/var/lib/questionnaire"]
-EXPOSE 3000
+EXPOSE 8417
 CMD ["node", "--disable-warning=ExperimentalWarning", "server.js"]
